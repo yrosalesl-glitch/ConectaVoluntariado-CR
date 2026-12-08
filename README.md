@@ -44,33 +44,47 @@ ConectaVoluntariado CR es una aplicación web full-stack que centraliza la gesti
 - Un clúster de MongoDB Atlas o una instancia de MongoDB compatible.
 - Conexión a internet para conectarse a MongoDB Atlas y cargar recursos externos.
 
-## Estructura del proyecto
+## Archivos del repositorio
+
+En la raíz del repositorio se encuentran los documentos de entrega y el archivo comprimido con el código fuente completo:
+
+- `ConectaVoluntariado-CR-Codigo.zip`: contiene el frontend, el backend, los scripts, los archivos de configuración de ejemplo y los archivos de dependencias.
+- `Entregable - Ultimo Avance.pdf`: evidencia/documentación de la entrega final.
+- `Avance-2-Equipo5.pdf`: documentación correspondiente al avance 2.
+- `docs/requirements/`: especificación de requisitos y matriz de trazabilidad.
+- `README.md`: instrucciones de instalación, configuración y pruebas.
+
+### Estructura del código fuente dentro del ZIP
+
+Al extraer `ConectaVoluntariado-CR-Codigo.zip`, se obtiene la estructura del proyecto:
 
 ```text
 ConectaVoluntariado-CR/
 ├── backend/
-│   ├── config/          # Configuración de la conexión a MongoDB
-│   ├── controllers/     # Lógica de actividades e inscripciones
-│   ├── middleware/      # Manejo de errores
-│   ├── models/          # Modelos Mongoose
-│   ├── routes/          # Rutas de la API
-│   └── server.js        # Servidor Express
-├── data/
-│   └── actividades.json # Datos fuente para la migración
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── server.js
 ├── frontend/
 │   ├── css/
 │   ├── js/
 │   ├── index.html
 │   ├── actividades.html
 │   └── inscripcion.html
+├── data/
+│   └── actividades.json
 ├── scripts/
-│   └── migrateActivities.js
+│   ├── migrateActivities.js
+│   └── run-migrate-activities.ps1
 ├── .env.example
 ├── .gitignore
 ├── package.json
-├── package-lock.json
-└── README.md
+└── package-lock.json
 ```
+
+**Importante:** las carpetas `backend/`, `frontend/`, `data/` y `scripts/` están dentro del ZIP de código fuente. Para instalar y ejecutar la aplicación, primero extrae ese ZIP y abre una terminal en la carpeta extraída que contiene `package.json`.
 
 ## Instalación y configuración
 
