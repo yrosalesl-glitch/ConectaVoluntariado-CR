@@ -1,17 +1,18 @@
 # ConectaVoluntariado CR
 
-Aplicación web full-stack para centralizar oportunidades de voluntariado en Costa Rica. Permite consultar actividades, publicar nuevas oportunidades y registrar solicitudes de inscripción. La solución integra un frontend con HTML5, CSS3 y JavaScript, un backend con Node.js y Express, y persistencia en MongoDB mediante Mongoose.
+## Descripción del proyecto
+
+ConectaVoluntariado CR es una aplicación web full-stack que centraliza la gestión de oportunidades de voluntariado en Costa Rica, facilitando la publicación de actividades, la consulta del catálogo, el registro de inscripciones y el seguimiento de las personas voluntarias mediante un frontend en HTML5, CSS3 y JavaScript, un backend en Node.js con Express y persistencia en MongoDB Atlas con Mongoose.
 
 ## Información académica
 
-- **Universidad:** Universidad CENFOTEC
+- **Universidad:** CENFOTEC
 - **Escuela:** Ingeniería del Software
 - **Curso:** Proyecto Integrador 1
 - **Código:** SOFT-11
 - **Sección:** SCV1
 - **Periodo:** 2026-C3
-- **Entrega:** Avance 3 — Entrega final (frontend, backend y MongoDB Atlas)
-- **Etiqueta Git de entrega:** `entrega-final`
+- **Entrega:** Avance 3 — Entrega final: Frontend + Backend + MongoDB Atlas (`entrega-final`)
 
 ## Integrantes del equipo
 
@@ -19,14 +20,14 @@ Aplicación web full-stack para centralizar oportunidades de voluntariado en Cos
 - Yarelis Judith Rosales Leiva
 - Drivan Cubero Gómez
 
-## Documentación del proyecto
+## Documentación
 
 - **ERS en Word:** [Ver documento editable](docs/requirements/ERS-ConectaVoluntariado-Equipo5-v1.0.docx.docx)
 - **ERS en PDF:** [Ver documento PDF](docs/requirements/ERS-ConectaVoluntariado-Equipo5-v1.0%20(1).pdf)
 - **Matriz de trazabilidad:** [Ver matriz](docs/requirements/traceability-matrix.md)
-- **Documento del Avance 2:** [Ver PDF](Avance-2-Equipo5.pdf)
+- **Avance 2 en PDF:** [Ver documento](Avance-2-Equipo5.pdf)
 
-> Comprueba que los documentos enlazados estén incluidos en el repositorio y que sus nombres coincidan exactamente con las rutas indicadas.
+> Los enlaces anteriores requieren que los archivos correspondientes estén incluidos en el repositorio con esos nombres y rutas.
 
 ## Tecnologías utilizadas
 
@@ -34,35 +35,34 @@ Aplicación web full-stack para centralizar oportunidades de voluntariado en Cos
 - **Backend:** Node.js y Express.
 - **Base de datos:** MongoDB Atlas.
 - **ODM:** Mongoose.
-- **Migración inicial:** script Node.js que importa las actividades desde JSON.
+- **Alertas del frontend:** SweetAlert2.
+- **Migración inicial:** script Node.js para cargar actividades desde JSON.
 
 ## Requisitos previos
 
-Antes de instalar el proyecto se necesita:
-
-- Node.js y npm instalados.
-- Una cuenta y un clúster de MongoDB Atlas, o una instancia MongoDB compatible.
-- Acceso a internet para conectar con la base de datos.
+- Node.js y npm instalados en el equipo.
+- Un clúster de MongoDB Atlas o una instancia de MongoDB compatible.
+- Conexión a internet para conectarse a MongoDB Atlas y cargar recursos externos.
 
 ## Estructura del proyecto
 
 ```text
 ConectaVoluntariado-CR/
 ├── backend/
-│   ├── config/          # Conexión a MongoDB
+│   ├── config/          # Configuración de la conexión a MongoDB
 │   ├── controllers/     # Lógica de actividades e inscripciones
-│   ├── middleware/      # Manejo centralizado de errores
+│   ├── middleware/      # Manejo de errores
 │   ├── models/          # Modelos Mongoose
-│   ├── routes/          # Rutas REST y alias de lectura
-│   └── server.js        # Configuración e inicio de Express
+│   ├── routes/          # Rutas de la API
+│   └── server.js        # Servidor Express
 ├── data/
-│   └── actividades.json # Datos fuente para la migración inicial
+│   └── actividades.json # Datos fuente para la migración
 ├── frontend/
-│   ├── css/             # Estilos
-│   ├── js/              # Lógica del cliente
-│   ├── index.html       # Página principal
-│   ├── actividades.html # Catálogo y publicación de actividades
-│   └── inscripcion.html # Formulario de inscripción
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   ├── actividades.html
+│   └── inscripcion.html
 ├── scripts/
 │   └── migrateActivities.js
 ├── .env.example
@@ -72,21 +72,9 @@ ConectaVoluntariado-CR/
 └── README.md
 ```
 
-## Arquitectura y funcionamiento
-
-La aplicación se organiza en las siguientes capas:
-
-1. **Frontend:** presenta las páginas y formularios. JavaScript consulta la API y muestra las actividades y respuestas al usuario.
-2. **Servidor Express:** sirve los archivos del frontend, recibe las solicitudes HTTP y conecta las rutas de la API con sus controladores.
-3. **Rutas y controladores:** las rutas definen los endpoints; los controladores procesan las solicitudes, aplican validaciones y coordinan las operaciones de datos.
-4. **Modelos Mongoose:** `Actividad` e `Inscripcion` definen la estructura y validaciones de los documentos almacenados.
-5. **MongoDB Atlas:** conserva las actividades y las inscripciones.
-
-El modelo `Inscripcion` contiene una referencia a `Actividad`, de modo que cada solicitud queda asociada con la actividad seleccionada. El endpoint público de inscripciones limita los datos devueltos a nombre, actividad y estado; no expone correo, teléfono ni motivación.
-
 ## Instalación y configuración
 
-Ejecuta los siguientes comandos desde la carpeta raíz del proyecto.
+Ejecuta los comandos desde la carpeta raíz del proyecto.
 
 ### 1. Instalar dependencias
 
@@ -96,143 +84,150 @@ En Windows PowerShell:
 npm.cmd install
 ```
 
-### 2. Crear el archivo de entorno
+### 2. Crear el archivo `.env`
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### 3. Configurar MongoDB Atlas
+### 3. Configurar las variables de entorno
 
-Abre el archivo `.env` y completa las variables:
+Abre el archivo `.env` y configura los valores correspondientes:
 
 ```env
 PORT=3000
-MONGODB_URI=<URI_DE_CONEXION_DE_MONGODB_ATLAS>
+MONGODB_URI=<TU_URI_DE_MONGODB_ATLAS>
 ```
 
-En MongoDB Atlas se debe crear un usuario de base de datos y configurar el acceso de red para el entorno desde el que se ejecutará la aplicación. Sustituye los marcadores de la URI por los datos del clúster y codifica los caracteres especiales de la contraseña cuando sea necesario.
+En MongoDB Atlas, crea un usuario de base de datos y configura el acceso de red para permitir la conexión desde el entorno donde se ejecutará la aplicación. Sustituye el marcador por la URI de conexión de tu clúster.
 
-**Seguridad:** el archivo `.env` contiene credenciales y no debe compartirse ni subirse a GitHub. El repositorio incluye `.env.example` como plantilla sin credenciales reales; `.gitignore` excluye `.env` y `node_modules/`.
+**Seguridad:** no subas ni compartas el archivo `.env`, ya que puede contener credenciales reales. El repositorio debe incluir únicamente `.env.example` con valores de ejemplo. El archivo `.gitignore` excluye `.env` y `node_modules/`.
 
-## Migración inicial de actividades
+## Ejecución del proyecto (backend y frontend)
 
-Si se desea cargar o actualizar en MongoDB las actividades de `data/actividades.json`, ejecuta:
+### 1. Migración inicial (opcional)
+
+Para cargar las actividades del archivo `data/actividades.json` en MongoDB:
 
 ```powershell
 npm.cmd run migrate:activities
 ```
 
-El script realiza la migración usando el identificador de origen para evitar duplicar actividades cuando se vuelve a ejecutar. En los registros existentes conserva los cupos disponibles actuales. La migración no crea inscripciones.
+Ejecuta la migración cuando sea necesario preparar los datos iniciales. No es necesario repetirla en cada inicio del servidor.
 
-## Ejecución
-
-Inicia el backend desde la raíz:
+### 2. Iniciar el servidor
 
 ```powershell
 npm.cmd start
 ```
 
-Para desarrollo, con reinicio automático al detectar cambios:
+Para desarrollo con reinicio automático al detectar cambios:
 
 ```powershell
 npm.cmd run dev
 ```
 
-Cuando el servidor esté activo, abre:
+### 3. Abrir la aplicación
+
+Con el servidor en ejecución, abre:
 
 ```text
 http://localhost:3000
 ```
 
-Express sirve tanto la API como las páginas y recursos del frontend. Mantén abierta la terminal donde se ejecuta el servidor mientras utilizas la aplicación.
+El servidor Express atiende las rutas de la API y sirve los archivos del frontend. Mantén abierta la terminal donde se ejecuta el servidor.
 
-## API REST
+## Arquitectura y persistencia de datos
 
-Las rutas principales están organizadas por recurso.
+La aplicación se organiza en las siguientes capas:
 
-| Método | Endpoint | Función |
+1. **Frontend:** páginas HTML, estilos CSS y JavaScript para mostrar el catálogo, enviar formularios y consumir la API.
+2. **Backend:** servidor Node.js con Express que recibe las solicitudes HTTP.
+3. **Rutas y controladores:** las rutas definen los endpoints y los controladores procesan las operaciones y validaciones.
+4. **Modelos Mongoose:** los modelos `Actividad` e `Inscripcion` representan los datos que se almacenan.
+5. **MongoDB Atlas:** almacena las actividades y las inscripciones.
+
+Cada inscripción queda asociada con una actividad mediante la referencia correspondiente al documento de actividad. La consulta pública de inscripciones devuelve el nombre, la actividad y el estado, sin exponer correo electrónico, teléfono ni motivación.
+
+La creación de una inscripción guarda el registro con estado inicial `Pendiente`. **El registro de una inscripción no disminuye automáticamente los cupos disponibles de la actividad.**
+
+## Endpoints principales (GET / POST)
+
+| Método | Endpoint | Descripción |
 |---|---|---|
 | GET | `/api/health` | Comprueba que el servidor está activo. |
-| GET | `/api/activities` | Consulta el catálogo de actividades. |
+| GET | `/api/activities` | Obtiene el catálogo de actividades desde MongoDB. |
 | GET | `/api/activities/:id` | Consulta una actividad por su identificador. |
-| POST | `/api/activities` | Valida y registra una actividad. |
-| GET | `/api/registrations` | Consulta el listado público de inscripciones. |
-| POST | `/api/registrations` | Valida y registra una solicitud de inscripción. |
+| POST | `/api/activities` | Valida y registra una actividad en MongoDB. |
+| GET | `/api/registrations` | Devuelve el listado público de inscripciones: nombre, actividad y estado. |
+| POST | `/api/registrations` | Valida y crea una inscripción con estado `Pendiente`. |
 
-### Alias de consulta en español
-
-También están disponibles los siguientes alias GET:
+También se ofrecen alias GET en español:
 
 - `GET /api/actividades` — equivalente a `GET /api/activities`.
 - `GET /api/actividades/:id` — equivalente a `GET /api/activities/:id`.
 - `GET /api/inscripciones` — equivalente a `GET /api/registrations`.
 
-Los alias en español son únicamente de lectura; las operaciones POST se realizan mediante las rutas en inglés.
+### Códigos de respuesta
 
-### Datos de inscripción
-
-El endpoint `POST /api/registrations` recibe un objeto JSON con los siguientes campos:
-
-```json
-{
-  "nombre": "Nombre de ejemplo",
-  "correo": "persona@example.com",
-  "telefono": "88887777",
-  "actividad": "IDENTIFICADOR_DE_ACTIVIDAD",
-  "motivacion": "Me interesa participar y aportar a esta iniciativa comunitaria."
-}
-```
-
-El campo `actividad` debe contener el identificador de una actividad existente. La API admite el identificador de MongoDB (`ObjectId`) o el identificador numérico de origen cuando corresponda.
-
-La inscripción se guarda con estado inicial `Pendiente`. **Crear una inscripción no disminuye automáticamente los cupos disponibles** de la actividad.
-
-### Respuestas y validaciones
-
-- **200:** consulta completada correctamente.
-- **201:** actividad o inscripción creada.
-- **400:** datos inválidos o identificador con formato incorrecto.
-- **404:** actividad solicitada no encontrada.
-- **409:** conflicto, como una actividad sin cupos o una inscripción duplicada para la misma actividad.
-- **413:** cuerpo de solicitud superior al límite configurado de 100 KB.
+- **200:** consulta realizada correctamente.
+- **201:** recurso creado correctamente.
+- **400:** solicitud o datos inválidos.
+- **404:** actividad o recurso solicitado no encontrado.
+- **409:** conflicto de registro, por ejemplo una inscripción duplicada o una condición de disponibilidad que impida el registro.
+- **413:** cuerpo de la solicitud demasiado grande.
 - **500:** error interno del servidor.
 
-La API valida los datos antes de guardarlos. La respuesta pública del listado de inscripciones contiene únicamente el nombre de la persona, la actividad y el estado.
+## Pruebas GET / POST y datos de demostración
 
-## Pruebas de la API
+### Datos de ejemplo para una actividad
 
-Con el servidor en ejecución, abre una segunda terminal de PowerShell.
+Estos valores son ilustrativos para probar la creación de una actividad mediante `POST /api/activities`:
 
-### Consultar el estado del servidor
+- **Título:** Limpieza de Senderos Comunales
+- **Categoría:** Ambiente
+- **Provincia:** San José
+- **Fecha / hora:** 2026-12-15 / 08:00 AM - 12:00 PM
+- **Organización:** Red de Acción Comunitaria CR
+- **Cupos disponibles:** 10
+
+La solicitud debe incluir los campos y el formato que valida el endpoint.
+
+### Datos de ejemplo para una inscripción
+
+- **Nombre:** Camila Morales Rojas
+- **Correo:** camila.morales@example.com
+- **Teléfono:** 88445566
+- **Actividad:** identificador real de una actividad existente en MongoDB.
+- **Motivación:** Me gustaría participar activamente en la jornada comunitaria y aportar mi tiempo libre.
+
+El identificador de actividad debe sustituirse por un `ObjectId` real devuelto por `GET /api/activities` o por el identificador numérico de origen admitido por la aplicación. No se debe utilizar el valor `1` como si fuera un identificador universal.
+
+### 1. Probar GET /api/health
+
+En una segunda terminal de PowerShell:
 
 ```powershell
 Invoke-RestMethod http://localhost:3000/api/health
 ```
 
-### Consultar las actividades
+### 2. Probar GET /api/activities
 
 ```powershell
 Invoke-RestMethod http://localhost:3000/api/activities
 ```
 
-### Consultar las inscripciones
+### 3. Probar POST /api/registrations
 
-```powershell
-Invoke-RestMethod http://localhost:3000/api/registrations
-```
-
-### Probar la creación de una inscripción
-
-Utiliza una actividad existente y su identificador real. No copies un identificador de ejemplo que no exista en tu base de datos.
+Reemplaza `IDENTIFICADOR_REAL_DE_ACTIVIDAD` por el identificador de una actividad existente:
 
 ```powershell
 $body = @{
-    nombre = "Nombre de prueba"
-    correo = "persona@example.com"
-    telefono = "88887777"
+    nombre = "Camila Morales Rojas"
+    correo = "camila.morales@example.com"
+    telefono = "88445566"
     actividad = "IDENTIFICADOR_REAL_DE_ACTIVIDAD"
-    motivacion = "Me interesa participar y aportar a esta iniciativa comunitaria."
+    motivacion = "Me gustaría participar activamente en la jornada comunitaria y aportar mi tiempo libre."
 } | ConvertTo-Json
 
 Invoke-RestMethod `
@@ -242,41 +237,51 @@ Invoke-RestMethod `
     -Body $body
 ```
 
-Después, consulta nuevamente `GET /api/registrations` para comprobar el registro. También se puede verificar la persistencia desde MongoDB Atlas.
+### 4. Probar GET /api/registrations y verificar persistencia
 
-Para comprobar las validaciones, se pueden enviar datos inválidos, por ejemplo un correo con formato incorrecto, un teléfono que no cumpla la longitud requerida, una motivación demasiado corta o un identificador de actividad inexistente.
+```powershell
+Invoke-RestMethod http://localhost:3000/api/registrations
+```
+
+Verifica que la inscripción aparezca con estado `Pendiente`. También puedes comprobar que el documento se almacenó en MongoDB Atlas.
+
+Para probar las validaciones, envía datos incorrectos, por ejemplo un correo inválido, un teléfono incompleto, una motivación demasiado corta o un identificador de actividad inexistente. La API debe responder con el código de error correspondiente.
 
 ## Historial de avances y control de versiones
 
 ### Avance 1 — Especificación de Requisitos de Software (ERS)
 
-Se definieron el alcance del sistema, los actores, las reglas de negocio, los requisitos funcionales y no funcionales y la matriz de trazabilidad.
+Se definieron el alcance, los actores, las reglas de negocio, los requisitos funcionales y no funcionales, el modelo de entidades, la priorización MoSCoW y la matriz de trazabilidad.
 
 - **Etiqueta Git:** `avance-1`
 
 ### Avance 2 — Implementación del frontend
 
-Se construyeron las interfaces principales y las funcionalidades iniciales del lado del cliente.
+Se desarrolló la estructura inicial de la aplicación web y las principales funcionalidades del lado del cliente.
 
-- Página principal.
-- Visualización de actividades desde un archivo JSON.
+**Funcionalidades implementadas:**
+
+- Página principal de la plataforma.
+- Visualización dinámica de actividades mediante un archivo JSON.
 - Filtrado de actividades por categoría.
-- Mensaje informativo cuando no hay resultados.
-- Formulario de inscripción.
-- Validación de campos obligatorios, correo electrónico y teléfono.
-- Alertas mediante SweetAlert2.
+- Mensaje informativo cuando no se encuentran actividades.
+- Formulario de inscripción a oportunidades de voluntariado.
+- Validación de campos obligatorios.
+- Validación de correo electrónico y teléfono mediante expresiones regulares (Regex).
+- Alertas de validación y confirmación mediante SweetAlert2.
+- Generación de un objeto de inscripción visible en la consola del navegador.
 - Diseño adaptable a computadoras, tabletas y dispositivos móviles.
 
 **Tecnologías:** HTML5, CSS3, JavaScript, JSON y SweetAlert2.
 
 - **Etiqueta Git:** `avance-2`
 
-### Avance 3 — Entrega final full-stack
+### Avance 3 — Entrega final: aplicación full-stack y persistencia
 
-Se integró el frontend con un backend desarrollado en Node.js y Express, se implementaron rutas y controladores REST, se definieron los modelos Mongoose y se conectó la aplicación con MongoDB Atlas para almacenar actividades e inscripciones.
+Se integró el frontend con el backend Node.js/Express, se implementaron rutas y controladores, se definieron los modelos Mongoose y se conectó la aplicación con MongoDB Atlas para almacenar actividades e inscripciones.
 
 - **Etiqueta Git:** `entrega-final`
 
-## Equipo y repositorio
+## Repositorio
 
-Repositorio del proyecto: [ConectaVoluntariado CR en GitHub](https://github.com/yrosalesl-glitch/ConectaVoluntariado-CR)
+[ConectaVoluntariado CR — GitHub](https://github.com/yrosalesl-glitch/ConectaVoluntariado-CR)
